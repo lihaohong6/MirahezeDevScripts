@@ -214,6 +214,10 @@ $(function () {
 
     function catMagicWords() {
         const $parserOutput = $('.mw-parser-output');
+        if ($parserOutput.length === 0) {
+            // Category page does not exist
+            return;
+        }
         const html = $parserOutput.html();
         const magicWords = [
             ['__CLASSICCAT__', 'catview-classic'],
